@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-calc-blue: #004f8c;
+  --color-calc-blue-hover: #003e6e;
+  --color-calc-blue-active: #002f54;
+  --color-calc-sky: #e8f1fa;
+  --color-calc-sky-hover: #d4e4f4;
+  --color-calc-gray: #eef2f6;
+  --color-calc-gray-hover: #dfe6ee;
+  --color-calc-border: #3d4854;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #e8f1fa;
+    color: #14181f;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  [role="button"],
+  input,
+  select,
+  svg text {
+    font-family: inherit;
+  }
+
+  /* Consistent, high-contrast keyboard focus indicator across all controls */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #00447a;
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link: hidden visually until focused via keyboard */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: #004f8c;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 0 0 6px 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #14181f;
+  outline-offset: -3px;
+}
+
+.calc-key {
+  border: 1.5px solid #3d4854;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  transition: background-color 120ms ease, transform 90ms ease, box-shadow 90ms ease;
+  user-select: none;
+}
+
+.calc-key:hover:not(:disabled) {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
+.calc-key:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 rgba(15, 23, 42, 0.08);
+}
+
+.calc-key-primary {
+  border: 1.5px solid #00355f;
+  border-radius: 6px;
+  background-color: #004f8c;
+  color: #ffffff;
+  box-shadow: 0 1px 0 rgba(0, 35, 65, 0.35);
+  transition: background-color 120ms ease, transform 90ms ease, box-shadow 90ms ease;
+  user-select: none;
+}
+
+.calc-key-primary:hover:not(:disabled) {
+  background-color: #003e6e;
+}
+
+.calc-key-primary:active:not(:disabled) {
+  background-color: #002f54;
+  transform: translateY(1px);
+}
+
+.r-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.r-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.r-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #004f8c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #004f8c, 0 1px 3px rgba(15, 23, 42, 0.25);
+  margin-top: -8px;
+  transition: transform 120ms ease;
+}
+
+.r-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.r-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.r-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #004f8c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #004f8c, 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Correlation Calculator",
+  "description": "Interactive statistics calculator card for guessing, checking, and exploring Pearson's linear correlation coefficient (r) on scatter plots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
